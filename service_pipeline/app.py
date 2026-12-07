@@ -6,7 +6,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import ConfigDict, Field, field_validator
-
+from fastapi.responses import FileResponse
 from iat_service.iat_app import IATApp
 from iat_service.router import IATRouter
 from iat_service.models import (
@@ -161,6 +161,26 @@ iat_application = IATApp(
 app = iat_application.app
 app.title = "Card Policy Explainer"
 app.version = "1.0.0"
+
+
+POLICY_PDF = (
+    Path(__file__).resolve().parents[1]
+    / "knowledge-base"
+    / "Demo_Card_Policy.pdf"
+)
+
+
+@app.get("/sources/demo-card-policy.pdf", include_in_schema=False)
+async def demo_card_policy_pdf():
+    if not POLICY_PDF.is_file():
+        raise HTTPException(status_code=404, detail="Demo policy PDF not found.")
+
+    return FileResponse(
+        POLICY_PDF,
+        media_type="application/pdf",
+        filename=POLICY_PDF.name,
+        content_disposition_type="inline",
+    )
 
 FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
 
