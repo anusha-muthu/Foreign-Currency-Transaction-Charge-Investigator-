@@ -116,7 +116,8 @@
   label.className = "label";
   label.textContent = who === "user" ? "YOU" : "CARDWISE";
 
-  bubble.append(label, document.createTextNode(text));
+  bubble.append(label);
+  appendPolicyLinks(bubble, text);
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
 
@@ -124,6 +125,29 @@
     chatHistory.push({ text, who, isError });
     sessionStorage.setItem(HISTORY_KEY, JSON.stringify(chatHistory));
   }
+}
+
+function appendPolicyLinks(element, text) {
+  const pattern = /\/sources\/demo-card-policy\.pdf(?:#page=\d+)?/g;
+  let cursor = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const url = match[0];
+    const start = match.index;
+
+    element.append(document.createTextNode(text.slice(cursor, start)));
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = `View policy PDF${url.includes("#page=") ? " " + url.split("#page=")[1] : ""}`;
+
+    element.append(link);
+    cursor = start + url.length;
+  }
+
+  element.append(document.createTextNode(text.slice(cursor)));
 }
 
 function restoreHistory() {
