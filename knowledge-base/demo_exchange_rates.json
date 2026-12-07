@@ -1,0 +1,101 @@
+{
+  "mode": "DEMO_ONLY",
+  "rates": [
+    {
+      "from_currency": "USD",
+      "to_currency": "INR",
+      "conversion_date": "2026-11-20",
+      "rate": "89.40",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "INR",
+      "conversion_date": "2026-11-22",
+      "rate": "89.50",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value based on the illustrative example in DEMO_CARD_POLICY_001, page 2; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "INR",
+      "conversion_date": "2026-11-24",
+      "rate": "89.60",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "EUR",
+      "conversion_date": "2026-11-20",
+      "rate": "0.91",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "EUR",
+      "conversion_date": "2026-11-22",
+      "rate": "0.92",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "EUR",
+      "conversion_date": "2026-11-24",
+      "rate": "0.93",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "GBP",
+      "conversion_date": "2026-11-20",
+      "rate": "0.78",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "GBP",
+      "conversion_date": "2026-11-22",
+      "rate": "0.79",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "GBP",
+      "conversion_date": "2026-11-24",
+      "rate": "0.80",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "JPY",
+      "conversion_date": "2026-11-20",
+      "rate": "153.00",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "JPY",
+      "conversion_date": "2026-11-22",
+      "rate": "154.00",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    },
+    {
+      "from_currency": "USD",
+      "to_currency": "JPY",
+      "conversion_date": "2026-11-24",
+      "rate": "155.00",
+      "rate_type": "fictional_demo_fixture",
+      "source_reference": "Synthetic test value; not a historical quote."
+    }
+  ]
+}
