@@ -24,7 +24,16 @@ async def card_policy_node(state: CardCaseState) -> dict:
             "next_step": "policy_not_found",
         }
 
-    evidence = search_result.get("results", [])
+    evidence = [
+        {
+            **item,
+            "source_url": (
+                "/sources/demo-card-policy.pdf"
+                f"#page={item.get('original_page', 1)}"
+            ),
+        }
+        for item in search_result.get("results", [])
+    ]
     if not evidence:
         return {
             "policy_evidence": [],

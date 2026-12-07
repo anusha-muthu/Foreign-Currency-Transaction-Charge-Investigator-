@@ -50,6 +50,7 @@ def build_answer_checklist(state: CardCaseState) -> dict:
             "effective_from": item.get("effective_from"),
             "effective_to": item.get("effective_to"),
             "source_reference": item.get("source_reference"),
+            "source_url": item.get("source_url"),
         })
 
     evidence_needed = []
@@ -213,6 +214,24 @@ def build_explanation_node(explanation_llm):
         response = result.content
         if not isinstance(response, str) or not response.strip():
             raise RuntimeError("The explanation model returned no text.")
+
+        response = response.strip()
+
+        policy_links = {}
+        for item in state.get("policy_evidence", []):
+            document_id = item.get("document_id")
+            if document_id and document_id not in policy_links:
+                policy_links[document_id] = {
+                    "title": item.get("document_title", "Card policy"),
+                    "url": "/sources/demo-card-policy.pdf",
+                }
+
+        if policy_links:
+            links_text = "\n".join(
+                f"{item['title']} ({document_id}): {item['url']}"
+                for document_id, item in policy_links.items()
+            )
+            response += "\n\nPolicy PDF:\n" + links_text
 
         return {
             "final_response": response.strip(),
