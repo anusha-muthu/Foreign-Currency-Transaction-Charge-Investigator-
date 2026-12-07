@@ -42,9 +42,64 @@
     ],
     "fee_rules": [
   {
+    "card_product": "Everyday Debit",
+    "transaction_type": "INTERNATIONAL_PURCHASE",
+    "fee_percent": "3.00",
+    "fee_basis": "converted_amount",
+    "fixed_fee": "0.50",
+    "other_fees": "0.00",
+    "fee_currency": "account_currency",
+    "rounding_rule": "HALF_UP_2DP",
+    "original_page": 1
+  },
+  {
+    "card_product": "Travel Debit",
+    "transaction_type": "INTERNATIONAL_PURCHASE",
+    "fee_percent": "1.00",
+    "fee_basis": "converted_amount",
+    "fixed_fee": "0.03",
+    "other_fees": "0.00",
+    "fee_currency": "account_currency",
+    "rounding_rule": "HALF_UP_2DP",
+    "original_page": 1
+  },
+  {
+    "card_product": "Student Prepaid",
+    "transaction_type": "INTERNATIONAL_PURCHASE",
+    "fee_percent": "2.50",
+    "fee_basis": "converted_amount",
+    "fixed_fee": "0.01",
+    "other_fees": "0.00",
+    "fee_currency": "account_currency",
+    "rounding_rule": "HALF_UP_2DP",
+    "original_page": 1
+  },
+  {
+    "card_product": "Rewards Credit",
+    "transaction_type": "INTERNATIONAL_PURCHASE",
+    "fee_percent": "3.00",
+    "fee_basis": "converted_amount",
+    "fixed_fee": "0.30",
+    "other_fees": "0.00",
+    "fee_currency": "account_currency",
+    "rounding_rule": "HALF_UP_2DP",
+    "original_page": 1
+  },
+  {
     "card_product": "Travel Credit",
     "transaction_type": "INTERNATIONAL_PURCHASE",
     "fee_percent": "1.00",
+    "fee_basis": "converted_amount",
+    "fixed_fee": "0.25",
+    "other_fees": "0.00",
+    "fee_currency": "account_currency",
+    "rounding_rule": "HALF_UP_2DP",
+    "original_page": 1
+  },
+  {
+    "card_product": "Premium Credit",
+    "transaction_type": "INTERNATIONAL_PURCHASE",
+    "fee_percent": "0.00",
     "fee_basis": "converted_amount",
     "fixed_fee": "0.00",
     "other_fees": "0.00",
@@ -52,7 +107,33 @@
     "rounding_rule": "HALF_UP_2DP",
     "original_page": 1
   }
-  ],
+],"other_transaction_charges": [
+  {
+    "transaction_type": "INTERNATIONAL_ATM_WITHDRAWAL",
+    "fee_type": "fixed_per_withdrawal",
+    "fee_amount": "2.00",
+    "fee_currency": "account_currency",
+    "applies_when": "Cash withdrawal outside the account-currency country",
+    "original_page": 1
+  },
+  {
+    "transaction_type": "CREDIT_CASH_ADVANCE",
+    "fee_type": "percentage_with_minimum",
+    "fee_percent": "3.00",
+    "fee_basis": "cash_amount",
+    "minimum_fee": "5.00",
+    "fee_currency": "account_currency",
+    "original_page": 1
+  },
+  {
+    "transaction_type": "INTERNATIONAL_EXPRESS_REPLACEMENT",
+    "fee_type": "fixed",
+    "fee_amount": "15.00",
+    "fee_currency": "account_currency",
+    "applies_when": "Only when requested by the customer",
+    "original_page": 1
+  }
+],
     "specialist_review_required_for": [
       "REAL_CUSTOMER_OR_PRODUCTION_USE"
     ],
