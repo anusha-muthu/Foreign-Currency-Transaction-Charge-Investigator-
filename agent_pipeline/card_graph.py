@@ -2,7 +2,10 @@ from langgraph.graph import END, START, StateGraph
 
 from agent_pipeline.card_state import CardCaseState
 from agent_pipeline.card_intake import intake_node
-from agent_pipeline.card_policy_node import card_policy_node
+from agent_pipeline.card_policy_node import (
+    card_policy_node,
+    build_evidence_answer_node,
+)
 from agent_pipeline.card_rate_node import card_rate_node
 from agent_pipeline.card_calculation_node import card_calculation_node
 from agent_pipeline.card_explanation_node import build_explanation_node
@@ -17,40 +20,43 @@ def build_card_graph(intake_llm, explanation_llm):
     async def run_policy(state: CardCaseState) -> dict:
         update = await card_policy_node(state)
 
-        print(
-            "[Policy routing]",
-            "returned =", repr(update.get("next_step")),
-            "incoming =", repr(state.get("next_step")),
-            "update keys =", sorted(update.keys()),
-        )
+        if not isinstance(update, dict):
+            raise RuntimeError(
+                f"card_policy_node must return a dict; got {type(update).__name__}."
+            )
 
         if "next_step" not in update:
             raise RuntimeError(
                 "card_policy_node did not return a next_step value."
             )
 
+        print(
+            "[Policy routing]",
+            "returned =", repr(update.get("next_step")),
+            "incoming =", repr(state.get("next_step")),
+            "update keys =", sorted(update.keys()),
+        )
         return update
 
     graph.add_node("intake", run_intake)
     graph.add_node("policy", run_policy)
+    graph.add_node("evidence", build_evidence_answer_node(explanation_llm))
     graph.add_node("rate", card_rate_node)
     graph.add_node("calculate", card_calculation_node)
     graph.add_node("explain", build_explanation_node(explanation_llm))
 
     graph.add_edge(START, "intake")
 
-    # Intake sends complete details to policy lookup or pauses for clarification.
     graph.add_conditional_edges(
         "intake",
         lambda state: state.get("next_step"),
         {
             "ask_customer": END,
             "policy_lookup": "policy",
+            "evidence_question": "evidence",
         },
     )
 
-    # Policy lookup either asks once for the processing date, looks up the rate,
-    # or sends an evidence problem to the explanation node.
     graph.add_conditional_edges(
         "policy",
         lambda state: state.get("next_step"),
@@ -87,5 +93,6 @@ def build_card_graph(intake_llm, explanation_llm):
     )
 
     graph.add_edge("explain", END)
+    graph.add_edge("evidence", END)
 
     return graph.compile()

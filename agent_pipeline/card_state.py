@@ -71,7 +71,7 @@ class TransactionIntake(BaseModel):
     )
     processing_date: str | None = Field(
     default=None,
-    description="Network processing date as YYYY-MM-DD, only if explicitly stated",
+    description="Network processing date, only if explicitly stated",
     )
     posting_date: str | None = Field(default=None)
     actual_amount: str | None = Field(default=None)

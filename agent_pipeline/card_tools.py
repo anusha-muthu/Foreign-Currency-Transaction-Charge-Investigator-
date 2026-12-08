@@ -1,31 +1,29 @@
 import asyncio
 import json
-from decimal import Decimal
 from typing import Literal
 
 from pydantic import BaseModel, Field
 from iat_agent.lambdas.lambda_type import LambdaFunction
 
 from agent_pipeline.card_discrepancy_session import CardDiscrepancySession
-
-# Replace these example paths with your actual implementations.
+from agent_pipeline.card_calculations import calculate_expected_deduction
 from retrieval_pipeline.card_retrieval import (
     search_card_policy,
     get_card_fee_rules,
     get_card_policy_section,
 )
-from retrieval_pipeline.document_sections import get_card_policy_section
 from retrieval_pipeline.exchange_rates import get_exchange_rate
-from agent_pipeline.card_calculations import calculate_expected_deduction
 
 
-def to_json(value):
+def to_json(value) -> str:
     return json.dumps(value, ensure_ascii=False, default=str)
 
 
-def save_session_result(session, method_name, result):
+def save_session_result(session, method_name: str, result) -> None:
     if isinstance(session, CardDiscrepancySession):
-        getattr(session, method_name)(result)
+        setter = getattr(session, method_name, None)
+        if callable(setter):
+            setter(result)
 
 
 class SearchCardPolicyInput(BaseModel):
@@ -69,32 +67,28 @@ class CalculateDeductionInput(BaseModel):
 
 class SearchCardPolicy(LambdaFunction):
     def __call__(self, question: str) -> str:
-        result = asyncio.run(
-            search_card_policy(question=question, limit=3)
-        )
+        result = asyncio.run(search_card_policy(question=question, limit=3))
 
         if result.get("status") != "CANDIDATES":
             return to_json(result)
 
-        fields = (
-            "text",
-            "document_id",
-            "original_page",
-            "source_reference",
-            "title",
-            "product_name",
-            "effective_from",
-            "effective_to",
-        )
+        passages = []
+        for passage in result.get("results", []):
+            passages.append({
+                "text": passage.get("text"),
+                "document_id": passage.get("document_id"),
+                "original_page": passage.get("original_page"),
+                "source_reference": passage.get("source_reference"),
+                "title": passage.get("document_title") or passage.get("title"),
+                "product_name": passage.get("product_name"),
+                "effective_from": passage.get("effective_from"),
+                "effective_to": passage.get("effective_to"),
+            })
 
-        payload = {
+        return to_json({
             "status": result["status"],
-            "results": [
-                {key: passage[key] for key in fields if key in passage}
-                for passage in result.get("results", [])
-            ],
-        }
-        return to_json(payload)
+            "results": passages,
+        })
 
 
 class GetCardPolicySection(LambdaFunction):
@@ -154,14 +148,16 @@ class CalculateExpectedDeduction(LambdaFunction):
         actual_deducted_amount: str,
         rounding_rule: str,
     ) -> str:
+        # Pass strings to the calculator so it can validate malformed values
+        # and return its own useful error message.
         result = calculate_expected_deduction(
-            purchase_amount=Decimal(purchase_amount),
-            exchange_rate=Decimal(exchange_rate),
-            fee_percent=Decimal(fee_percent),
+            purchase_amount=purchase_amount,
+            exchange_rate=exchange_rate,
+            fee_percent=fee_percent,
             fee_basis=fee_basis,
-            fixed_fee=Decimal(fixed_fee),
-            other_fees=Decimal(other_fees),
-            actual_deducted_amount=Decimal(actual_deducted_amount),
+            fixed_fee=fixed_fee,
+            other_fees=other_fees,
+            actual_deducted_amount=actual_deducted_amount,
             rounding_rule=rounding_rule,
         )
         save_session_result(
